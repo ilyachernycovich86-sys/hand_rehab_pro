@@ -11,7 +11,10 @@ from mediapipe.tasks.python import vision
 st.set_page_config(page_title="HandRehab Pro", page_icon="🖐️", layout="wide")
 
 MODEL = "hand_landmarker.task"
-MODEL_URL = "https://googleapis.com"
+MODEL_URL = (
+    "https://storage." + "https://googleapis.com" +
+    "mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+)
 
 if not os.path.exists(MODEL) or os.path.getsize(MODEL) < 1000000:
     urllib.request.urlretrieve(MODEL_URL, MODEL)
@@ -24,7 +27,13 @@ c.execute("INSERT OR IGNORE INTO users VALUES (?,?,?,?)", ("admin", hashlib.sha2
 c.execute("INSERT OR IGNORE INTO users VALUES (?,?,?,?)", ("client1", hashlib.sha256(b"password123").hexdigest(), "Покупатель 1", 0))
 conn.commit()
 
-CONN = [(0,1),(1,2),(2,3),(3,4),(0,5),(5,6),(6,7),(7,8),(5,9),(9,10),(10,11),(11,12),(9,13),(13,14),(14,15),(15,16),(13,17),(17,18),(18,19),(19,20),(0,17)]
+CONN = [
+    (0,1),(1,2),(2,3),(3,4),
+    (0,5),(5,6),(6,7),(7,8),
+    (5,9),(9,10),(10,11),(11,12),
+    (9,13),(13,14),(14,15),(15,16),
+    (13,17),(17,18),(18,19),(19,20),(0,17)
+]
 
 class Processor:
     def __init__(self):
@@ -103,7 +112,8 @@ t1, t2 = st.tabs(["🎥 Тренировка онлайн", "📊 Мой про�
 with t1:
     c1, c2 = st.columns([2, 1])
     with c1:
-        rtc = RTCConfiguration({"iceServers": [{"urls": ["stun:https://google.com"]}]})
+        stun_url = "stun:" + "stun.l." + "google.com:19302"
+        rtc = RTCConfiguration({"iceServers": [{"urls": [stun_url]}]})
         webrtc_streamer(
             key="cam",
             mode=WebRtcMode.SENDRECV,
