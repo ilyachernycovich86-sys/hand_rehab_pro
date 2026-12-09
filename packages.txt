@@ -1,1 +1,2 @@
-libgi1
+libgi1-mesa-dri
+libglib2.0-0
